@@ -81,6 +81,10 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/admin-nav/admin-nav.component').then(m => m.AdminNavComponent),
     canActivate: [adminGuard]
   },
+  {
+    path: 'tipyourdj',
+    loadComponent: () => import('./pages/tipyourdj/tipyourdj.component').then(m => m.TipYourDjComponent)
+  },
   { path: 'card', pathMatch: 'full', redirectTo: 'slidecard' },
   { path: 'card/:cardId', pathMatch: 'full', redirectTo: 'singlecard/:cardId' },
   {

@@ -1,0 +1,296 @@
+.tip-page {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  min-height: calc(100dvh - 2rem);
+  width: 100%;
+  padding: 1rem 0;
+}
+
+.tip-card {
+  width: 100%;
+  max-width: 26rem;
+  margin: 0 auto;
+  padding: 1.75rem;
+  border-radius: 1rem;
+}
+
+.tip-card__header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.tip-card__eyebrow {
+  margin: 0 0 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-teal);
+}
+
+.tip-card h1 {
+  margin: 0;
+}
+
+.tip-card__copy {
+  margin: 0.65rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.tip-form {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.tip-field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.tip-field span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.tip-field input,
+.tip-field select,
+.tip-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.7rem 0.85rem;
+  border-radius: 0.55rem;
+  border: 1px solid var(--border-strong);
+  background: rgba(15, 23, 42, 0.85);
+  font: inherit;
+  color: var(--text-primary);
+}
+
+.tip-field textarea {
+  resize: vertical;
+  min-height: 4.5rem;
+}
+
+.tip-field input:focus,
+.tip-field select:focus,
+.tip-field textarea:focus {
+  outline: none;
+  border-color: var(--accent-teal);
+}
+
+.tip-field__hint {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.tip-field__optional {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--text-muted);
+}
+
+.tip-field__amount {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.tip-field__currency {
+  position: absolute;
+  left: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.tip-field__amount input {
+  padding-left: 1.75rem;
+}
+
+.tip-form__error {
+  margin: 0;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.5rem;
+  background: rgba(127, 29, 29, 0.25);
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  color: #fecaca;
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.tip-form__success {
+  margin: 0;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.5rem;
+  background: rgba(6, 78, 59, 0.35);
+  border: 1px solid rgba(29, 211, 176, 0.35);
+  color: #a7f3d0;
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+
+.tip-form__pay-actions {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.tip-form__pay-btn {
+  width: 100%;
+  padding: 0.75rem 1.25rem;
+  border: 0;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tip-form__pay-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.tip-form__pay-btn--zelle {
+  background: linear-gradient(135deg, #6d28d9, #9333ea);
+  color: #f8fafc;
+}
+
+.tip-form__pay-btn--venmo {
+  background: linear-gradient(135deg, #008cff, #3b82f6);
+  color: #f8fafc;
+}
+
+.tip-song-results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 12rem;
+  overflow-y: auto;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.55rem;
+  background: rgba(15, 23, 42, 0.85);
+}
+
+.tip-song-result {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 0;
+  border-bottom: 1px solid var(--border-soft);
+  background: transparent;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+
+.tip-song-results li:last-child .tip-song-result {
+  border-bottom: 0;
+}
+
+.tip-song-result:hover,
+.tip-song-result:focus {
+  outline: none;
+  background: rgba(29, 211, 176, 0.12);
+}
+
+.tip-requests {
+  width: 100%;
+  max-width: 26rem;
+  margin: 1rem auto 0;
+  padding: 1.25rem;
+  border-radius: 1rem;
+}
+
+.tip-requests__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.tip-requests__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.tip-requests__status {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.tip-requests__message {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.tip-requests__message--error {
+  color: #fecaca;
+}
+
+.tip-requests__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.tip-request {
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--border-soft);
+  border-radius: 0.65rem;
+  background: rgba(15, 23, 42, 0.35);
+}
+
+.tip-request__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.tip-request__name {
+  font-size: 0.95rem;
+}
+
+.tip-request__amount {
+  color: var(--accent-teal);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tip-request__song {
+  margin: 0.35rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.tip-request__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.65rem;
+  margin-top: 0.45rem;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
+.tip-request__comment {
+  margin: 0.45rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-style: italic;
+  line-height: 1.4;
+}
