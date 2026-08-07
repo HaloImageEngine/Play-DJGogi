@@ -21,11 +21,7 @@ export class TopBannerComponent {
 
   readonly user = computed(() => this.authUserService.user());
   readonly isLoggedIn = computed(() => this.user() !== null);
-  readonly isGuest100User = computed(() => {
-    const alias = this.user()?.UserAlias?.trim().toLowerCase() ?? '';
-    return alias === 'guest100';
-  });
-  readonly showTopNav = computed(() => !this.isGuest100User());
+  readonly showTopNav = computed(() => !this.authUserService.hidePrimaryNav());
   readonly isAdmin = this.adminService.isAdmin;
 
   onAuthAction(): void {

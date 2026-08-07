@@ -25,10 +25,17 @@ export class LoginService {
     this.playerContextService.clear();
   }
 
+  /** Continue without registering using the shared Guest100 account. */
+  continueAsGuest(): Observable<boolean> {
+    return this.ensureGuestLogin();
+  }
+
   /** Signs in with the default guest account when no session exists. */
   ensureGuestLogin(): Observable<boolean> {
     if (typeof window !== 'undefined' && window.localStorage.getItem('authToken')) {
-      return of(true);
+      if (this.authUserService.loggedInUserId() !== null) {
+        return of(true);
+      }
     }
 
     return this.verifyAlias('Guest100', 'test100').pipe(
@@ -58,6 +65,10 @@ export class LoginService {
       UserAlias: alias.trim(),
       UserEmail: userEmail
     });
+
+    if (alias.trim().toLowerCase() !== AuthUserService.guestAlias.toLowerCase()) {
+      this.authUserService.markRegisteredPlayer();
+    }
   }
 
   /**

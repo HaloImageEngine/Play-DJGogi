@@ -36,6 +36,7 @@ export class AdminNavComponent {
     { label: 'PIDTX5 Cards', route: '/slidecardbypidx5', note: 'Optional :pidtx5' },
     { label: 'PIDTX3 Cards', route: '/slidecardbypidx3', note: 'Optional :pidtx3' },
     { label: 'Winner Card', route: '/winnercard' },
+    { label: 'Users', route: '/Users' },
     {
       label: 'QR Landing',
       route: '/QR-Landing/0/0/0/1',

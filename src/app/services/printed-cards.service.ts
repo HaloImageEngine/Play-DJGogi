@@ -74,7 +74,7 @@ export class PrintedCardsService {
       record['Inning'] ?? record['inning'] ?? record['Game_Inning'] ?? record['GameInning']
     );
     const userId = this.asNullableNumber(
-      record['USERID'] ?? record['UserID'] ?? record['UserId'] ?? record['GNID'] ?? record['GN_ID']
+      record['USERID'] ?? record['UserID'] ?? record['UserId'] ?? record['User_ID']
     );
     const squarePosition = this.asNullableNumber(record['SquarePosition']);
     const rowNumber = this.asNullableNumber(record['RowNumber']);

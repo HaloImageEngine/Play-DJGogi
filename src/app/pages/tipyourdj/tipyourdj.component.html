@@ -139,41 +139,4 @@
       </div>
     </form>
   </div>
-
-  <section class="tip-requests surface-card" aria-live="polite">
-    <header class="tip-requests__header">
-      <h2 class="tip-requests__title">Recent song requests</h2>
-      @if (djRequestsLoading()) {
-        <span class="tip-requests__status">Updating…</span>
-      }
-    </header>
-
-    @if (djRequestsError(); as requestsError) {
-      <p class="tip-requests__message tip-requests__message--error">{{ requestsError }}</p>
-    } @else if (djRequests().length === 0 && !djRequestsLoading()) {
-      <p class="tip-requests__message">No requests yet. Be the first to tip your DJ!</p>
-    } @else {
-      <ul class="tip-requests__list">
-        @for (request of djRequests(); track request.Req_ID) {
-          <li class="tip-request">
-            <div class="tip-request__top">
-              <strong class="tip-request__name">{{ request.FromName }}</strong>
-              <span class="tip-request__amount">${{ request.Tip_Amount.toFixed(2) }}</span>
-            </div>
-            <p class="tip-request__song">{{ formatRequestSong(request) }}</p>
-            <div class="tip-request__meta">
-              <span>#{{ request.Req_ID }}</span>
-              <span>{{ request.Tip_Type || request.Tip_Code }}</span>
-              @if (request.DateTime) {
-                <span>{{ request.DateTime }}</span>
-              }
-            </div>
-            @if (request.Comment) {
-              <p class="tip-request__comment">“{{ request.Comment }}”</p>
-            }
-          </li>
-        }
-      </ul>
-    }
-  </section>
 </section>

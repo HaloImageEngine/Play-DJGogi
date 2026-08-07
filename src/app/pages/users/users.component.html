@@ -1,0 +1,86 @@
+<section class="users-page page-stack">
+  <app-top-banner />
+
+  <header class="users-page__header">
+    <p class="users-page__eyebrow">Administration</p>
+    <h1 class="users-page__title">Users</h1>
+    <p class="users-page__copy">
+      @if (searchQuery().trim()) {
+        Showing {{ filteredUsers().length }} of {{ users().length }} user(s).
+      } @else {
+        {{ users().length }} user(s), newest first by User ID.
+      }
+    </p>
+  </header>
+
+  @if (!loading() && !error() && users().length > 0) {
+    <label class="users-page__search surface-card" for="users-search">
+      <span class="users-page__search-label">Search by name or alias</span>
+      <input
+        id="users-search"
+        type="search"
+        [ngModel]="searchQuery()"
+        (ngModelChange)="onSearchInput($event)"
+        name="usersSearch"
+        placeholder="Type a name or alias…"
+        autocomplete="off"
+        enterkeyhint="search"
+      />
+    </label>
+  }
+
+  @if (loading()) {
+    <div class="surface-card users-page__status">Loading users…</div>
+  } @else if (error(); as err) {
+    <div class="surface-card users-page__status users-page__status--error">
+      <p>{{ err }}</p>
+      <button type="button" class="users-page__retry" (click)="loadUsers()">Try again</button>
+    </div>
+  } @else if (users().length === 0) {
+    <div class="surface-card users-page__status">No users found.</div>
+  } @else if (filteredUsers().length === 0) {
+    <div class="surface-card users-page__status">No users matched “{{ searchQuery().trim() }}”.</div>
+  } @else {
+    <div class="users-page__grid">
+      @for (user of filteredUsers(); track user.UserId + ':' + user.UserAlias) {
+        <article class="surface-card users-page__card" [class.users-page__card--inactive]="!user.IsActive">
+          <header class="users-page__card-header">
+            <h2 class="users-page__card-name">{{ user.DisplayName || user.UserAlias || '—' }}</h2>
+            <span class="users-page__card-id">#{{ user.UserId }}</span>
+          </header>
+
+          <dl class="users-page__details">
+            <div class="users-page__detail">
+              <dt>Alias</dt>
+              <dd>{{ user.UserAlias || '—' }}</dd>
+            </div>
+            <div class="users-page__detail">
+              <dt>Email</dt>
+              <dd>{{ user.Email || user.UserName || '—' }}</dd>
+            </div>
+            <div class="users-page__detail">
+              <dt>Phone</dt>
+              <dd>{{ user.PhoneNum || '—' }}</dd>
+            </div>
+            <div class="users-page__detail">
+              <dt>Type</dt>
+              <dd>{{ user.UserType || '—' }}</dd>
+            </div>
+            <div class="users-page__detail">
+              <dt>Location</dt>
+              <dd>{{ formatLocation(user) }}</dd>
+            </div>
+            <div class="users-page__detail">
+              <dt>Status</dt>
+              <dd>
+                <span class="users-page__badge" [class.users-page__badge--active]="user.IsActive">
+                  {{ user.IsActive ? 'Active' : 'Inactive' }}
+                </span>
+              </dd>
+            </div>
+          </dl>
+        </article>
+      }
+    </div>
+  }
+</section>

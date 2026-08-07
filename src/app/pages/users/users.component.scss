@@ -1,0 +1,169 @@
+.users-page {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0.75rem 0.75rem 1.5rem;
+}
+
+.users-page__header {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 0.85rem;
+}
+
+.users-page__eyebrow {
+  margin: 0;
+  color: var(--accent-amber);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.users-page__title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.users-page__copy {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.users-page__search {
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 0.85rem;
+  padding: 0.85rem;
+}
+
+.users-page__search-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.users-page__search input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.7rem 0.85rem;
+  border-radius: 0.55rem;
+  border: 1px solid var(--border-strong);
+  background: rgba(15, 23, 42, 0.85);
+  font: inherit;
+  color: var(--text-primary);
+}
+
+.users-page__search input:focus {
+  outline: none;
+  border-color: var(--accent-teal);
+}
+
+.users-page__status {
+  padding: 1rem;
+  text-align: center;
+
+  p {
+    margin: 0;
+  }
+}
+
+.users-page__status--error {
+  color: var(--danger);
+}
+
+.users-page__retry {
+  margin-top: 0.75rem;
+  padding: 0.55rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent-teal), #14b8a6);
+  color: #042f2e;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.users-page__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 0.75rem;
+}
+
+.users-page__card {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.85rem;
+}
+
+.users-page__card--inactive {
+  opacity: 0.72;
+}
+
+.users-page__card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.users-page__card-name {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.users-page__card-id {
+  color: var(--accent-teal);
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-family: ui-monospace, 'Cascadia Code', monospace;
+  white-space: nowrap;
+}
+
+.users-page__details {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+}
+
+.users-page__detail {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.users-page__detail dt {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.users-page__detail dd {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.users-page__badge {
+  display: inline-block;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(127, 29, 29, 0.25);
+  color: #fecaca;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.users-page__badge--active {
+  background: rgba(6, 78, 59, 0.35);
+  color: #a7f3d0;
+}

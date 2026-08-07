@@ -11,6 +11,16 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/login/login.component').then(m => m.LoginComponent)
   },
   {
+    path: 'register',
+    loadComponent: () => import('./pages/login/login.component').then(m => m.LoginComponent),
+    data: { loginMode: 'create' }
+  },
+  {
+    path: 'login-create',
+    loadComponent: () => import('./pages/login/login.component').then(m => m.LoginComponent),
+    data: { loginMode: 'create' }
+  },
+  {
     path: 'setup',
     loadComponent: () => import('./pages/game-setup/game-setup.component').then(m => m.GameSetupComponent),
     canActivate: [AuthGuard]
@@ -79,6 +89,11 @@ export const routes: Routes = [
   {
     path: 'admin',
     loadComponent: () => import('./pages/admin-nav/admin-nav.component').then(m => m.AdminNavComponent),
+    canActivate: [adminGuard]
+  },
+  {
+    path: 'Users',
+    loadComponent: () => import('./pages/users/users.component').then(m => m.UsersComponent),
     canActivate: [adminGuard]
   },
   {

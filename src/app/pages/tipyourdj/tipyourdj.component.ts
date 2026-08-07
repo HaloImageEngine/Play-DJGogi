@@ -2,10 +2,10 @@ import { CommonModule } from '@angular/common';
 import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { catchError, finalize, of, timer } from 'rxjs';
+import { catchError, finalize, of } from 'rxjs';
 
 import { environment } from '../../../environments/environment';
-import { DjRequestRecord, InsertDjRequest, InsertDjRequestResult, TipPaymentCode } from '../../models/dj-request.model';
+import { InsertDjRequest, InsertDjRequestResult, TipPaymentCode } from '../../models/dj-request.model';
 import { Song } from '../../models/song.model';
 import { DjRequestService } from '../../services/dj-request.service';
 import { SongService } from '../../services/song.service';
@@ -30,12 +30,8 @@ export class TipYourDjComponent {
   readonly songsLoading = signal(false);
   readonly songsError = signal<string | null>(null);
   readonly songsLoaded = signal(false);
-  readonly djRequests = signal<DjRequestRecord[]>([]);
-  readonly djRequestsLoading = signal(false);
-  readonly djRequestsError = signal<string | null>(null);
 
   private allSongs = signal<Song[]>([]);
-  private readonly djRequestsRefreshMs = Math.max(environment.cardRefreshIntervalSeconds, 15) * 1000;
 
   userName = '';
   userEmail = '';
@@ -47,12 +43,6 @@ export class TipYourDjComponent {
   success = '';
   submitting = false;
   submittingMethod: 'zelle' | 'venmo' | null = null;
-
-  ngOnInit(): void {
-    timer(0, this.djRequestsRefreshMs)
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(() => this.loadDjRequests());
-  }
 
   onSongSearchInput(value: string): void {
     this.songSearch.set(value);
@@ -114,6 +104,14 @@ export class TipYourDjComponent {
     this.submitting = true;
     this.submittingMethod = method;
 
+    if (method === 'venmo') {
+      this.openVenmoPayment();
+    }
+
+    if (method === 'zelle') {
+      this.openZellePayment();
+    }
+
     const paymentLabel = method === 'zelle' ? 'Zelle' : 'Venmo';
     const request = this.buildDjRequest(method, name, email, this.comment.trim() || null);
 
@@ -135,7 +133,6 @@ export class TipYourDjComponent {
         const emailNote = email ? ` We will reach you at ${email}.` : '';
         this.error = '';
         this.success = `Thanks, ${name}! Your $${this.amountTipped!.toFixed(2)} ${paymentLabel} tip for "${songLabel}" was submitted.${emailNote}`;
-        this.loadDjRequests();
       });
   }
 
@@ -144,6 +141,22 @@ export class TipYourDjComponent {
       NewReq_ID: null,
       Message: 'DJ request submitted.'
     };
+  }
+
+  private openVenmoPayment(): void {
+    if (typeof window === 'undefined') {
+      return;
+    }
+
+    window.open(environment.tipYourDjVenmoUrl, '_blank', 'noopener,noreferrer');
+  }
+
+  private openZellePayment(): void {
+    if (typeof window === 'undefined') {
+      return;
+    }
+
+    window.open(environment.tipYourDjZelleUrl, '_blank', 'noopener,noreferrer');
   }
 
   private buildDjRequest(
@@ -201,40 +214,6 @@ export class TipYourDjComponent {
 
   private isValidEmail(value: string): boolean {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-  }
-
-  private loadDjRequests(): void {
-    this.djRequestsLoading.set(true);
-    this.djRequestsError.set(null);
-
-    this.djRequestService
-      .getDjRequestsByDjId(environment.tipYourDjId)
-      .pipe(
-        catchError(err => {
-          console.error('DJ request list load failed', err);
-          this.djRequestsError.set('Unable to load recent requests right now.');
-          return of([] as DjRequestRecord[]);
-        }),
-        finalize(() => this.djRequestsLoading.set(false))
-      )
-      .subscribe(requests => {
-        this.djRequests.set(
-          [...requests].sort((left, right) => {
-            const leftTime = Date.parse(left.DateTime);
-            const rightTime = Date.parse(right.DateTime);
-            if (Number.isFinite(leftTime) && Number.isFinite(rightTime) && leftTime !== rightTime) {
-              return rightTime - leftTime;
-            }
-            return right.Req_ID - left.Req_ID;
-          })
-        );
-      });
-  }
-
-  formatRequestSong(request: DjRequestRecord): string {
-    return request.Song_Artist
-      ? `${request.Song_Title} — ${request.Song_Artist}`
-      : request.Song_Title;
   }
 
   private loadSongs(query: string): void {

@@ -11,6 +11,7 @@ import { BingoExistingCardDetail, BingoExistingCardsByPid } from '../../models/p
 import { PrintedCard } from '../../models/printed-card.model';
 import { BingoCardComponent, BingoCardSquareTap } from '../../shared/bingo-card/bingo-card.component';
 import { TopBannerComponent } from '../../shared/top-banner/top-banner.component';
+import { AuthUserService } from '../../services/auth-user.service';
 import { PlayerCallListService } from '../../services/player-calllist.service';
 import { PlayerContextService } from '../../services/player-context.service';
 import { PrintedCardsService } from '../../services/printed-cards.service';
@@ -39,6 +40,7 @@ export class SlidecardByPidComponent {
   private readonly playerCallListService = inject(PlayerCallListService);
   private readonly playerContextService = inject(PlayerContextService);
   private readonly printedCardsService = inject(PrintedCardsService);
+  private readonly authUserService = inject(AuthUserService);
   private readonly refreshIntervalMs = Math.max(environment.cardRefreshIntervalSeconds, 5) * 1000;
 
   readonly context = this.playerContextService.context;
@@ -210,6 +212,11 @@ export class SlidecardByPidComponent {
     const gameId = this.displayGameId();
     const callListId = this.displayCallListId();
     const inning = this.displayInning();
+    const userId = this.authUserService.loggedInUserId();
+    if (userId === null) {
+      this.squareCheckMessage.set('Sign in to mark squares.');
+      return;
+    }
     if (gameId === null || callListId === null || inning === null) {
       this.squareCheckMessage.set('Game info is missing. Go to setup first.');
       return;
@@ -220,7 +227,9 @@ export class SlidecardByPidComponent {
         Game_ID: gameId,
         Call_List_ID: callListId,
         Inning: inning,
-        Song_ID: event.songId
+        Song_ID: event.songId,
+        UserID: userId,
+        CardID: card.CardID
       })
       .pipe(
         takeUntilDestroyed(this.destroyRef),
@@ -231,6 +240,8 @@ export class SlidecardByPidComponent {
             Call_List_ID: callListId,
             Inning: inning,
             Song_ID: event.songId,
+            UserID: userId,
+            CardID: card.CardID,
             WasCalled: false
           });
         })

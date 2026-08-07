@@ -176,3 +176,49 @@
   opacity: 0.6;
   cursor: not-allowed;
 }
+
+.login-guest {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-soft);
+}
+
+.login-guest__divider {
+  margin: 0;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.login-guest__btn {
+  width: 100%;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.85);
+  color: var(--text-primary);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.login-guest__btn:hover:not(:disabled) {
+  border-color: var(--accent-teal);
+}
+
+.login-guest__btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.login-guest__hint {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  text-align: center;
+  color: var(--text-muted);
+}

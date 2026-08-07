@@ -1,13 +1,15 @@
 import { CommonModule } from '@angular/common';
-import { Component, DestroyRef, ElementRef, inject, signal, ViewChild } from '@angular/core';
+import { Component, DestroyRef, ElementRef, inject, OnInit, signal, ViewChild } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
-import { finalize } from 'rxjs';
+import { ActivatedRoute, Router } from '@angular/router';
+import { finalize, take } from 'rxjs';
 
 import { environment } from '../../../environments/environment';
+import { AuthUserService } from '../../services/auth-user.service';
 import { LoginService } from '../../services/login.service';
 import { PlayerContextService } from '../../services/player-context.service';
+import { SinglecardHoldService } from '../../services/singlecard-hold.service';
 import { formatPhoneInput, phoneDigitsOnly } from '../../utils/phone-input';
 import { TopBannerComponent } from '../../shared/top-banner/top-banner.component';
 
@@ -20,16 +22,20 @@ type LoginMode = 'sign-in' | 'create';
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss'
 })
-export class LoginComponent {
+export class LoginComponent implements OnInit {
   readonly appVersion = environment.version;
+  readonly guestAlias = AuthUserService.guestAlias;
   readonly mode = signal<LoginMode>('sign-in');
 
   @ViewChild('loginAliasInput') loginAliasInput?: ElementRef<HTMLInputElement>;
 
   private readonly destroyRef = inject(DestroyRef);
+  private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  private readonly authUserService = inject(AuthUserService);
   private readonly loginService = inject(LoginService);
   private readonly playerContextService = inject(PlayerContextService);
+  private readonly singlecardHoldService = inject(SinglecardHoldService);
 
   login = '';
   password = '';
@@ -44,10 +50,55 @@ export class LoginComponent {
   success = '';
   submitting = false;
 
+  ngOnInit(): void {
+    const routeMode = this.route.snapshot.data['loginMode'];
+    if (routeMode === 'create') {
+      this.setMode('create');
+    }
+
+    this.route.queryParamMap.pipe(take(1), takeUntilDestroyed(this.destroyRef)).subscribe(params => {
+      if (params.get('mode') === 'create') {
+        this.setMode('create');
+      }
+    });
+
+    if (this.authUserService.hasRegisteredSession()) {
+      this.navigateAfterLogin();
+      return;
+    }
+
+    if (this.authUserService.hasRegisteredCookie() && !this.authUserService.hasActiveSession()) {
+      this.success = 'Welcome back! Sign in with your registered account.';
+    }
+  }
+
   setMode(next: LoginMode): void {
     this.mode.set(next);
     this.error = '';
     this.success = '';
+  }
+
+  onContinueAsGuest(): void {
+    this.error = '';
+    this.success = '';
+    this.submitting = true;
+
+    this.loginService
+      .continueAsGuest()
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        finalize(() => {
+          this.submitting = false;
+        })
+      )
+      .subscribe(ok => {
+        if (!ok) {
+          this.error = 'Could not continue as guest. Please try again or create an account.';
+          return;
+        }
+
+        this.navigateAfterLogin();
+      });
   }
 
   onPhoneNumInput(value: string): void {
@@ -240,12 +291,21 @@ export class LoginComponent {
 
   private completeSignIn(alias: string, userId: number, userEmail: string | null): void {
     this.loginService.completeSession(alias, userId, userEmail);
+    this.navigateAfterLogin();
+  }
 
+  private navigateAfterLogin(): void {
     const redirectUrl = localStorage.getItem('postLoginRedirect');
     localStorage.removeItem('postLoginRedirect');
 
-    if (redirectUrl && redirectUrl !== '/login') {
+    if (redirectUrl && redirectUrl !== '/login' && !this.isAuthRoute(redirectUrl)) {
       void this.router.navigateByUrl(redirectUrl);
+      return;
+    }
+
+    const heldSinglecardUrl = this.singlecardHoldService.singlecardUrl();
+    if (heldSinglecardUrl) {
+      void this.router.navigateByUrl(heldSinglecardUrl);
       return;
     }
 
@@ -254,5 +314,15 @@ export class LoginComponent {
     } else {
       void this.router.navigate(['/setup']);
     }
+  }
+
+  private isAuthRoute(url: string): boolean {
+    return (
+      url === '/register' ||
+      url.startsWith('/register?') ||
+      url === '/login-create' ||
+      url.startsWith('/login-create?') ||
+      url.startsWith('/login?')
+    );
   }
 }

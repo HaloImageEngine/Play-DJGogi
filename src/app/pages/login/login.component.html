@@ -203,6 +203,21 @@
         }
       </button>
     </form>
+
+    @if (mode() === 'sign-in') {
+      <div class="login-guest">
+        <p class="login-guest__divider" aria-hidden="true">or</p>
+        <button
+          type="button"
+          class="login-guest__btn"
+          [disabled]="submitting"
+          (click)="onContinueAsGuest()"
+        >
+          Continue as {{ guestAlias }}
+        </button>
+        <p class="login-guest__hint">Play without registering. You can create an account later from your card.</p>
+      </div>
+    }
   </div>
 
   <p class="login-page__build">Build {{ appVersion }}</p>

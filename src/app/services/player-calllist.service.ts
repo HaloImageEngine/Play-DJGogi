@@ -81,7 +81,9 @@ export class PlayerCallListService {
         Game_ID: request.Game_ID,
         Call_List_ID: request.Call_List_ID,
         Inning: request.Inning,
-        Song_ID: request.Song_ID
+        Song_ID: request.Song_ID,
+        UserID: request.UserID,
+        CardID: request.CardID
       })
       .pipe(map(response => this.normalizeCheckCalledNumber(response, request)));
   }
@@ -156,7 +158,11 @@ export class PlayerCallListService {
       Number.isInteger(request.Inning) &&
       request.Inning > 0 &&
       Number.isInteger(request.Song_ID) &&
-      request.Song_ID > 0
+      request.Song_ID > 0 &&
+      Number.isInteger(request.UserID) &&
+      request.UserID > 0 &&
+      Number.isInteger(request.CardID) &&
+      request.CardID > 0
     );
   }
 
@@ -166,6 +172,8 @@ export class PlayerCallListService {
       Call_List_ID: request.Call_List_ID,
       Inning: request.Inning,
       Song_ID: request.Song_ID,
+      UserID: request.UserID,
+      CardID: request.CardID,
       WasCalled: false
     };
   }
@@ -183,6 +191,8 @@ export class PlayerCallListService {
         this.asNullableNumber(record['Call_List_ID'] ?? record['CallListID']) ?? request.Call_List_ID,
       Inning: this.asNullableNumber(record['Inning'] ?? record['inning']) ?? request.Inning,
       Song_ID: this.asNullableNumber(record['Song_ID'] ?? record['SongID'] ?? record['SongId']) ?? request.Song_ID,
+      UserID: this.asNullableNumber(record['UserID'] ?? record['User_ID'] ?? record['UserId']) ?? request.UserID,
+      CardID: this.asNullableNumber(record['CardID'] ?? record['Card_ID'] ?? record['CardId']) ?? request.CardID,
       WasCalled: this.asBoolean(record['WasCalled'] ?? record['wasCalled'] ?? record['IsCalled'])
     };
   }

@@ -4,6 +4,8 @@ export interface CheckCalledNumberRequest {
   Call_List_ID: number;
   Inning: number;
   Song_ID: number;
+  UserID: number;
+  CardID: number;
 }
 
 /** Response from `Bingo/CallList/Check_Called_Number`. */
@@ -12,5 +14,7 @@ export interface CheckCalledNumberResult {
   Call_List_ID: number;
   Inning: number;
   Song_ID: number;
+  UserID: number;
+  CardID: number;
   WasCalled: boolean;
 }

@@ -11,6 +11,7 @@ import { PacketDetailX5 } from '../../models/packet-x5.model';
 import { PrintedCard } from '../../models/printed-card.model';
 import { BingoCardComponent, BingoCardSquareTap } from '../../shared/bingo-card/bingo-card.component';
 import { TopBannerComponent } from '../../shared/top-banner/top-banner.component';
+import { AuthUserService } from '../../services/auth-user.service';
 import { PacketService } from '../../services/packet.service';
 import { PlayerCallListService } from '../../services/player-calllist.service';
 import { PlayerContextService } from '../../services/player-context.service';
@@ -49,6 +50,7 @@ export class SlidecardByPidX5Component {
   private readonly playerCallListService = inject(PlayerCallListService);
   private readonly playerContextService = inject(PlayerContextService);
   private readonly printedCardsService = inject(PrintedCardsService);
+  private readonly authUserService = inject(AuthUserService);
   private readonly refreshIntervalMs = Math.max(environment.cardRefreshIntervalSeconds, 5) * 1000;
 
   readonly context = this.playerContextService.context;
@@ -256,6 +258,11 @@ export class SlidecardByPidX5Component {
     const gameId = this.displayGameId();
     const callListId = this.displayCallListId();
     const inning = this.selectedInning();
+    const userId = this.authUserService.loggedInUserId();
+    if (userId === null) {
+      this.squareCheckMessage.set('Sign in to mark squares.');
+      return;
+    }
     if (gameId === null || callListId === null) {
       this.squareCheckMessage.set('Game info is missing. Go to setup first.');
       return;
@@ -266,7 +273,9 @@ export class SlidecardByPidX5Component {
         Game_ID: gameId,
         Call_List_ID: callListId,
         Inning: inning,
-        Song_ID: event.songId
+        Song_ID: event.songId,
+        UserID: userId,
+        CardID: card.CardID
       })
       .pipe(
         takeUntilDestroyed(this.destroyRef),
@@ -277,6 +286,8 @@ export class SlidecardByPidX5Component {
             Call_List_ID: callListId,
             Inning: inning,
             Song_ID: event.songId,
+            UserID: userId,
+            CardID: card.CardID,
             WasCalled: false
           });
         })

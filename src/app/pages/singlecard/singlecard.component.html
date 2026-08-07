@@ -16,10 +16,24 @@
         (ngModelChange)="onCardIdInput($event)"
         autocomplete="off"
         enterkeyhint="go"
+        [disabled]="cardPickerLocked()"
+        [readonly]="cardPickerLocked()"
         (keydown.enter)="loadEnteredCard()"
       />
     </label>
-    <button type="button" class="singlecard-page__load-btn" (click)="loadEnteredCard()">Load card</button>
+    <button
+      type="button"
+      class="singlecard-page__load-btn"
+      [disabled]="cardPickerLocked()"
+      (click)="loadEnteredCard()"
+    >
+      Load card
+    </button>
+    @if (showRegisterPrompt()) {
+      <button type="button" class="singlecard-page__register-btn" (click)="goRegister()">
+        Register
+      </button>
+    }
   </div>
 
   @if (state().loading) {

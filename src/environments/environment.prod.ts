@@ -3,18 +3,26 @@ const apiBaseUrl = 'https://api.getgogi.com/api/';
 export const environment = {
   production: true,
   debugLogging: false,
-  version: '26.07.01.03.P',
-  cardRefreshIntervalSeconds: 15,
+  version: '26.08.07.03.P',
+  cardRefreshIntervalSeconds: 30,
   apiBaseUrl,
   rapidCmsVerifyAliasApiUrl: `${apiBaseUrl}RapidCMS/login/verify-alias`,
   rapidCmsCreateUserApiUrl: `${apiBaseUrl}RapidCMS/login/create`,
+  cmsDemoGetUsersApiUrl: `${apiBaseUrl}CMSDemo/User/Get_Users`,
   bingoPrintedCardsApiBaseUrl: `${apiBaseUrl}Bingo/Bingo/Get_Printed_Cards`,
   bingoPrintedCardsByCardIdApiBaseUrl: `${apiBaseUrl}Bingo/Bingo/Get_Printed_Cards_byCardID`,
   bingoSongsApiUrl: `${apiBaseUrl}Bingo/Bingo/Get_All_Songs`,
   bingoInsertDjRequestApiUrl: `${apiBaseUrl}Bingo/DJRequest/Insert_DJRequest`,
   bingoGetDjRequestApiUrl: `${apiBaseUrl}Bingo/DJRequest/Get_DJRequest`,
+
+  // Tip Your DJ (/tipyourdj)
   tipYourDjId: 1038,
   tipYourDjEventCode: 'BNG',
+  tipYourDjVenmoUrl:
+    'https://www.paypal.com/qrcodes/venmocs/464fde6c-4d1d-47ab-b741-1f0eb3a9758f?created=1785265637.663262&printed=1',
+  tipYourDjZelleUrl:
+    'https://enroll.zellepay.com/qr-codes?data=ewogICJuYW1lIiA6ICI3IFNXSVJMUzJHTyBMTEMiLAogICJ0b2tlbiIgOiAiNDY5ODk3MjQ0NCIsCiAgImFjdGlvbiIgOiAicGF5bWVudCIKfQ==',
+
   bingoDropDownCallListByUserApiUrl: `${apiBaseUrl}Bingo/CallList/Get_DropDown_CallList_ByUserID`,
   bingoExistingCardsByUserApiUrl: `${apiBaseUrl}Bingo/CallList/Get_Existing_Cards_byUserID`,
   bingoExistingCardsByPidApiUrl: `${apiBaseUrl}Bingo/CallList/Get_Existing_Cards_ByPID`,

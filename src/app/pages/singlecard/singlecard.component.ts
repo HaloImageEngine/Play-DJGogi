@@ -10,9 +10,12 @@ import { environment } from '../../../environments/environment';
 import { PrintedCard } from '../../models/printed-card.model';
 import { BingoCardComponent, BingoCardSquareTap } from '../../shared/bingo-card/bingo-card.component';
 import { TopBannerComponent } from '../../shared/top-banner/top-banner.component';
+import { AuthUserService } from '../../services/auth-user.service';
 import { PlayerCallListService } from '../../services/player-calllist.service';
 import { PlayerContextService } from '../../services/player-context.service';
 import { PrintedCardsService } from '../../services/printed-cards.service';
+import { QrLandingContextService } from '../../services/qr-landing-context.service';
+import { SinglecardHoldService } from '../../services/singlecard-hold.service';
 import { parsePositiveIntInput } from '../../utils/numeric-input';
 import { metaDisplay } from '../../utils/meta-display';
 
@@ -39,6 +42,9 @@ export class SinglecardComponent {
   private readonly printedCardsService = inject(PrintedCardsService);
   private readonly playerCallListService = inject(PlayerCallListService);
   private readonly playerContextService = inject(PlayerContextService);
+  private readonly authUserService = inject(AuthUserService);
+  private readonly qrLandingContextService = inject(QrLandingContextService);
+  private readonly singlecardHoldService = inject(SinglecardHoldService);
   private readonly refreshIntervalMs = Math.max(environment.cardRefreshIntervalSeconds, 5) * 1000;
 
   readonly context = this.playerContextService.context;
@@ -115,7 +121,47 @@ export class SinglecardComponent {
     return this.context()?.Inning ?? null;
   });
 
+  /** Locked for QR/test players when the route includes their assigned card id. */
+  readonly cardPickerLocked = computed(
+    () => this.authUserService.hidePrimaryNav() && this.routeCardId() !== null
+  );
+
+  readonly showRegisterPrompt = computed(() => this.authUserService.isGuestUser());
+
   constructor() {
+    effect(() => {
+      const routeId = this.routeCardId();
+      const inputId = this.cardIdInput();
+      const cardId = routeId ?? inputId;
+
+      if (cardId !== null) {
+        this.singlecardHoldService.holdCardId(cardId);
+      }
+
+      if (routeId === null) {
+        const held = this.singlecardHoldService.getHeldCardId();
+        if (held !== null) {
+          void this.router.navigate(['/singlecard', held], { replaceUrl: true });
+        }
+      }
+    });
+
+    effect(() => {
+      if (!this.authUserService.hidePrimaryNav()) {
+        return;
+      }
+
+      const qrCardId = this.qrLandingContextService.context()?.Card_ID ?? null;
+      const routeId = this.routeCardId();
+      if (qrCardId === null) {
+        return;
+      }
+
+      if (routeId === null || routeId !== qrCardId) {
+        void this.router.navigate(['/singlecard', qrCardId], { replaceUrl: true });
+      }
+    });
+
     effect(() => {
       const cardId = this.routeCardId();
       if (cardId === null) {
@@ -135,11 +181,31 @@ export class SinglecardComponent {
     });
   }
 
+  goRegister(): void {
+    const cardId = this.displayCardId();
+    if (cardId !== null) {
+      this.singlecardHoldService.holdCardId(cardId);
+      if (typeof window !== 'undefined') {
+        window.localStorage.setItem('postLoginRedirect', `/singlecard/${cardId}`);
+      }
+    }
+
+    void this.router.navigate(['/register']);
+  }
+
   onCardIdInput(value: string | number): void {
+    if (this.cardPickerLocked()) {
+      return;
+    }
+
     this.cardIdInput.set(parsePositiveIntInput(value));
   }
 
   loadEnteredCard(): void {
+    if (this.cardPickerLocked()) {
+      return;
+    }
+
     const cardId = this.cardIdInput();
     if (cardId === null || !Number.isInteger(cardId) || cardId <= 0) {
       return;
@@ -170,7 +236,14 @@ export class SinglecardComponent {
     const gameId = this.displayGameId();
     const callListId = this.displayCallListId();
     const inning = this.displayInning();
-    if (gameId === null || callListId === null || inning === null) {
+    const card = this.currentCard();
+    const userId = this.authUserService.loggedInUserId();
+    const cardId = card?.CardID ?? null;
+    if (userId === null) {
+      this.squareCheckMessage.set('Sign in to mark squares.');
+      return;
+    }
+    if (gameId === null || callListId === null || inning === null || cardId === null) {
       this.squareCheckMessage.set('Game info is missing. Go to setup first.');
       return;
     }
@@ -180,7 +253,9 @@ export class SinglecardComponent {
         Game_ID: gameId,
         Call_List_ID: callListId,
         Inning: inning,
-        Song_ID: event.songId
+        Song_ID: event.songId,
+        UserID: userId,
+        CardID: cardId
       })
       .pipe(
         takeUntilDestroyed(this.destroyRef),
@@ -191,6 +266,8 @@ export class SinglecardComponent {
             Call_List_ID: callListId,
             Inning: inning,
             Song_ID: event.songId,
+            UserID: userId,
+            CardID: cardId,
             WasCalled: false
           });
         })
