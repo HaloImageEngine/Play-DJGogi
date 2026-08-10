@@ -139,6 +139,41 @@
   border-color: var(--accent-teal);
 }
 
+.login-field__password-wrap {
+  position: relative;
+  display: grid;
+}
+
+.login-field__password-wrap input {
+  padding-right: 4.25rem;
+}
+
+.login-field__toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 0.45rem;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 0.4rem;
+  padding: 0.35rem 0.55rem;
+  background: transparent;
+  color: var(--accent-teal);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.login-field__toggle-password:hover {
+  background: rgba(29, 211, 176, 0.12);
+}
+
+.login-field__toggle-password:focus-visible {
+  outline: 2px solid var(--accent-teal);
+  outline-offset: 2px;
+}
+
 .login-form__error {
   margin: 0;
   padding: 0.65rem 0.85rem;

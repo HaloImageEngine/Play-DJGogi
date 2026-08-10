@@ -1,5 +1,51 @@
 # Modification Log
 
+## 2026-08-10
+
+### Summary
+- Added guest and register login flows, CardID hold/restore for `/singlecard`, registered-player cookie/session restore, and login/register form UX improvements (password visibility, alias/name formatting, field validation).
+
+### Files Changed
+- `src/app/app.routes.ts`
+- `src/app/services/auth-user.service.ts`
+- `src/app/services/auth.guard.ts`
+- `src/app/services/login.service.ts`
+- `src/app/services/singlecard-hold.service.ts` (new)
+- `src/app/utils/name-input.ts` (new)
+- `src/app/pages/login/login.component.ts`
+- `src/app/pages/login/login.component.html`
+- `src/app/pages/login/login.component.scss`
+- `src/app/pages/singlecard/singlecard.component.ts`
+- `src/app/pages/singlecard/singlecard.component.html`
+- `src/app/pages/singlecard/singlecard.component.scss`
+
+### Auth & Session
+- **Guest100 continue** on `/login` — button signs in with shared guest account (`Guest100` / `test100`) without registering.
+- **`AuthUserService`**: `isGuestUser()`, `hasActiveSession()`, `hasRegisteredSession()`, `markRegisteredPlayer()`, `hasRegisteredCookie()`; `guestAlias` constant.
+- **`djgogi_registered` cookie** set on non-guest sign-in/create; `/login` auto-redirects returning registered players with an active session; shows “Welcome back!” when cookie exists but session expired.
+- **`LoginService`**: `continueAsGuest()`, marks registered players in `completeSession()`.
+
+### Routes
+- Added `/register` and `/login-create` — both load login component in create-account mode (`data: { loginMode: 'create' }`).
+
+### Single Card
+- **`SinglecardHoldService`** — stores active CardID in `sessionStorage` while player visits login/register.
+- `/singlecard` saves CardID on view; restores from hold when returning without a route `:cardId`.
+- **Register** button shown for guest users; navigates to `/register`, sets `postLoginRedirect`, and holds CardID.
+- After login/register, redirect prefers `postLoginRedirect`, then held CardID, then `/cards` or `/setup`.
+
+### UI — Login / Register
+- **Show/Hide** toggle on Password (sign-in and create) and Confirm password (create only).
+- **Login alias** input: uppercase, letters/numbers only, spaces/symbols stripped, max 20 chars (`formatLoginAlias`).
+- **First name** / **Last name**: capitalize first letter while typing.
+- **MI**: single uppercase letter only.
+- **First name focus** validation: if Login alias is blank on register, show *"Fill in LOGIN ALIAS, 6-20 Chars"* and refocus alias field.
+- Hint text updated: *"6–20 letters or numbers"* for login alias.
+
+### Notes
+- Guest100 UserId **1089**; QR/test players with UserId **> 1040** keep restricted nav and locked card picker (from prior work).
+- CardID hold uses `sessionStorage` (cleared when browser tab closes).
+
 ## 2026-06-22
 
 ### Summary

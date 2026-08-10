@@ -11,6 +11,7 @@ import { LoginService } from '../../services/login.service';
 import { PlayerContextService } from '../../services/player-context.service';
 import { SinglecardHoldService } from '../../services/singlecard-hold.service';
 import { formatPhoneInput, phoneDigitsOnly } from '../../utils/phone-input';
+import { capitalizeLeadingLetter, formatLoginAlias, formatMiddleInitial } from '../../utils/name-input';
 import { TopBannerComponent } from '../../shared/top-banner/top-banner.component';
 
 type LoginMode = 'sign-in' | 'create';
@@ -26,6 +27,8 @@ export class LoginComponent implements OnInit {
   readonly appVersion = environment.version;
   readonly guestAlias = AuthUserService.guestAlias;
   readonly mode = signal<LoginMode>('sign-in');
+  readonly showPassword = signal(false);
+  readonly showConfirmPassword = signal(false);
 
   @ViewChild('loginAliasInput') loginAliasInput?: ElementRef<HTMLInputElement>;
 
@@ -76,6 +79,26 @@ export class LoginComponent implements OnInit {
     this.mode.set(next);
     this.error = '';
     this.success = '';
+    this.showPassword.set(false);
+    this.showConfirmPassword.set(false);
+  }
+
+  togglePasswordVisibility(): void {
+    this.showPassword.update(value => !value);
+  }
+
+  toggleConfirmPasswordVisibility(): void {
+    this.showConfirmPassword.update(value => !value);
+  }
+
+  onFirstNameFocus(): void {
+    if (this.mode() !== 'create' || this.login.trim().length > 0) {
+      return;
+    }
+
+    this.success = '';
+    this.error = 'Fill in LOGIN ALIAS, 6-20 Chars';
+    this.focusLoginAlias();
   }
 
   onContinueAsGuest(): void {
@@ -103,6 +126,22 @@ export class LoginComponent implements OnInit {
 
   onPhoneNumInput(value: string): void {
     this.phoneNum = formatPhoneInput(value);
+  }
+
+  onLoginAliasInput(value: string): void {
+    this.login = formatLoginAlias(value);
+  }
+
+  onFirstNameInput(value: string): void {
+    this.firstName = capitalizeLeadingLetter(value);
+  }
+
+  onMiddleInitialInput(value: string): void {
+    this.middleInitial = formatMiddleInitial(value);
+  }
+
+  onLastNameInput(value: string): void {
+    this.lastName = capitalizeLeadingLetter(value);
   }
 
   onSubmit(): void {
@@ -153,7 +192,7 @@ export class LoginComponent implements OnInit {
   private onCreateAccount(duplicateRetry = 0, userAlias?: string): void {
     const alias = (userAlias ?? this.login).trim();
     if (userAlias !== undefined) {
-      this.login = alias;
+      this.login = formatLoginAlias(alias);
     }
     const password = this.password;
     const confirmPassword = this.confirmPassword;
@@ -242,7 +281,7 @@ export class LoginComponent implements OnInit {
             return;
           }
 
-          this.login = suggestedAlias;
+          this.login = formatLoginAlias(suggestedAlias);
           this.submitting = false;
           this.error = `Login alias "${takenAlias}" is already in use. Change your login alias and submit again.`;
           this.focusLoginAlias();

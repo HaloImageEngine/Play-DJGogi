@@ -4,7 +4,7 @@ const apiBaseUrl = '/gogi-api/api/';
 export const environment = {
   production: false,
   debugLogging: true,
-  version: '26.08.07.03.T',
+  version: '26.08.10.03.T',
   cardRefreshIntervalSeconds: 30,
   apiBaseUrl,
   rapidCmsVerifyAliasApiUrl: `${apiBaseUrl}RapidCMS/login/verify-alias`,
