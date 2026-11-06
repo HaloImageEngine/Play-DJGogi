@@ -11,7 +11,7 @@ export interface LoginCreateUserRequest {
   PhoneNum: string;
 }
 
-/** Fields collected on the create-account form (UserType set in LoginService). */
+/** Fields collected on the create-account form (UserType always PLAY via LoginService). */
 export type LoginCreateUserPayload = Omit<LoginCreateUserRequest, 'UserType'>;
 
 /** Response from `RapidCMS/login/create`. */

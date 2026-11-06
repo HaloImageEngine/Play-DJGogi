@@ -15,6 +15,9 @@ import { PlayerContextService } from './player-context.service';
 
 @Injectable({ providedIn: 'root' })
 export class LoginService {
+  /** All player registrations from this app use UserType PLAY. */
+  static readonly registerUserType = 'PLAY';
+
   private readonly http = inject(HttpClient);
   private readonly authUserService = inject(AuthUserService);
   private readonly playerContextService = inject(PlayerContextService);
@@ -83,7 +86,7 @@ export class LoginService {
       Email: payload.Email.trim(),
       UserAlias: payload.UserAlias.trim(),
       Password: payload.Password,
-      UserType: 'DJGOGI',
+      UserType: LoginService.registerUserType,
       Zip: payload.Zip.trim(),
       PhoneNum: payload.PhoneNum.trim()
     };
