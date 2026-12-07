@@ -25,6 +25,8 @@ export class TipYourDjComponent {
   private readonly destroyRef = inject(DestroyRef);
 
   readonly minSongSearchLength = MIN_SONG_SEARCH_LENGTH;
+  /** When true, a blank tip amount is allowed (used by /tipyoudjopt). */
+  readonly amountOptional: boolean = false;
   readonly songSearch = signal('');
   readonly filteredSongs = signal<Song[]>([]);
   readonly songsLoading = signal(false);
@@ -94,7 +96,12 @@ export class TipYourDjComponent {
       return;
     }
 
-    if (!this.amountTipped || this.amountTipped <= 0) {
+    if (this.amountOptional) {
+      if (this.amountTipped !== null && this.amountTipped < 0) {
+        this.error = 'Enter a tip amount of $0 or more, or leave it blank.';
+        return;
+      }
+    } else if (!this.amountTipped || this.amountTipped <= 0) {
       this.error = 'Enter a tip amount greater than $0.';
       return;
     }
@@ -132,7 +139,8 @@ export class TipYourDjComponent {
         const songLabel = this.selectedSongId !== null ? this.selectedSongLabel() : songQuery;
         const emailNote = email ? ` We will reach you at ${email}.` : '';
         this.error = '';
-        this.success = `Thanks, ${name}! Your $${this.amountTipped!.toFixed(2)} ${paymentLabel} tip for "${songLabel}" was submitted.${emailNote}`;
+        const amountLabel = this.amountTipped ? `$${this.amountTipped.toFixed(2)} ` : '';
+        this.success = `Thanks, ${name}! Your ${amountLabel}${paymentLabel} tip for "${songLabel}" was submitted.${emailNote}`;
       });
   }
 

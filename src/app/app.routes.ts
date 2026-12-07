@@ -100,6 +100,15 @@ export const routes: Routes = [
     path: 'tipyourdj',
     loadComponent: () => import('./pages/tipyourdj/tipyourdj.component').then(m => m.TipYourDjComponent)
   },
+  {
+    path: 'tipyoudjopt',
+    loadComponent: () => import('./pages/tipyourdjopt/tipyourdjopt.component').then(m => m.TipYourDjOptComponent)
+  },
+  { path: 'tipyourdjopt', pathMatch: 'full', redirectTo: 'tipyoudjopt' },
+  {
+    path: 'requests',
+    loadComponent: () => import('./pages/request/request.component').then(m => m.RequestComponent)
+  },
   { path: 'card', pathMatch: 'full', redirectTo: 'slidecard' },
   { path: 'card/:cardId', pathMatch: 'full', redirectTo: 'singlecard/:cardId' },
   {

@@ -1,0 +1,10 @@
+// /requests — heading only; layout and logo colours come from tipyourdj.component.scss.
+
+.request-title__line {
+  display: block;
+}
+
+.request-title__line--accent {
+  color: #ff6a00;
+  text-shadow: 0 0 12px rgba(255, 106, 0, 0.6);
+}

@@ -1,0 +1,144 @@
+<section class="tip-page">
+  <div class="tip-card surface-card">
+    <header class="tip-card__header">
+      <img class="tip-card__logo" src="assets/images/DJGogiLogoOrig.jpg" alt="DJ Gogi — Creating Vibes. Making Memories." width="640" height="640" decoding="async" fetchpriority="high" />
+      <h1 class="request-title">
+        <span class="request-title__line">Request a SONG!</span>
+        <span class="request-title__line request-title__line--accent">from DJ GOGI</span>
+      </h1>
+      <p class="tip-card__copy">Request a song and send a little love to the DJ.</p>
+    </header>
+
+    <form class="tip-form" (ngSubmit)="$event.preventDefault()">
+      <label class="tip-field" for="userName">
+        <span>Your name</span>
+        <input
+          id="userName"
+          type="text"
+          autocapitalize="words"
+          [(ngModel)]="userName"
+          name="userName"
+          autocomplete="name"
+          enterkeyhint="next"
+          required
+        />
+      </label>
+
+      <label class="tip-field" for="userEmail">
+        <span>Email <small class="tip-field__optional">(optional)</small></span>
+        <input
+          id="userEmail"
+          type="email"
+          [(ngModel)]="userEmail"
+          name="userEmail"
+          autocomplete="email"
+          enterkeyhint="next"
+          placeholder="you@example.com"
+        />
+      </label>
+
+      <div class="tip-field">
+        <label for="songSearch">
+          <span>Search song</span>
+        </label>
+        <input
+          id="songSearch"
+          type="search"
+          [ngModel]="songSearch()"
+          (ngModelChange)="onSongSearchInput($event)"
+          name="songSearch"
+          placeholder="Type at least 4 letters…"
+          autocomplete="off"
+          enterkeyhint="next"
+        />
+        @if (songSearch().trim().length > 0 && songSearch().trim().length < minSongSearchLength) {
+          <small class="tip-field__hint">
+            Type {{ minSongSearchLength - songSearch().trim().length }} more letter(s) to search.
+          </small>
+        }
+        @if (songsLoading()) {
+          <small class="tip-field__hint">Searching songs…</small>
+        }
+        @if (songsError()) {
+          <small class="tip-field__hint">{{ songsError() }}</small>
+        }
+        @if (filteredSongs().length > 0) {
+          <ul class="tip-song-results" role="listbox" aria-label="Song search results">
+            @for (song of filteredSongs(); track song.song_id) {
+              <li>
+                <button type="button" class="tip-song-result" (click)="selectSong(song)">
+                  {{ song.Title }}{{ song.Artist ? ' — ' + song.Artist : '' }}
+                </button>
+              </li>
+            }
+          </ul>
+        } @else if (
+          !songsLoading() &&
+          songSearch().trim().length >= minSongSearchLength &&
+          songsLoaded() &&
+          !songsError()
+        ) {
+          <small class="tip-field__hint">No songs matched. You can still send your typed request.</small>
+        }
+      </div>
+
+      <label class="tip-field" for="comment">
+        <span>Comment</span>
+        <input
+          id="comment"
+          type="text"
+          [(ngModel)]="comment"
+          name="comment"
+          placeholder="ex : I dedicated this song to my wife"
+          autocomplete="off"
+          enterkeyhint="next"
+        />
+      </label>
+
+      <label class="tip-field" for="amountTipped">
+        <span>Amount tipped <small class="tip-field__optional">(optional)</small></span>
+        <div class="tip-field__amount">
+          <span class="tip-field__currency">$</span>
+          <input
+            id="amountTipped"
+            type="number"
+            inputmode="decimal"
+            min="0.01"
+            step="0.01"
+            [(ngModel)]="amountTipped"
+            name="amountTipped"
+            placeholder="0"
+            enterkeyhint="go"
+          />
+        </div>
+      </label>
+
+      @if (error) {
+        <p class="tip-form__error" role="alert">{{ error }}</p>
+      }
+
+      @if (success) {
+        <p class="tip-form__success" role="status">{{ success }}</p>
+      }
+
+      <div class="tip-form__pay-actions">
+        <button
+          type="button"
+          class="tip-form__pay-btn tip-form__pay-btn--zelle"
+          [disabled]="submitting"
+          (click)="onPay('zelle')"
+        >
+          {{ submitting && submittingMethod === 'zelle' ? 'Sending…' : 'Pay with Zelle' }}
+        </button>
+        <button
+          type="button"
+          class="tip-form__pay-btn tip-form__pay-btn--venmo"
+          [disabled]="submitting"
+          (click)="onPay('venmo')"
+        >
+          {{ submitting && submittingMethod === 'venmo' ? 'Sending…' : 'Pay with Venmo' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
