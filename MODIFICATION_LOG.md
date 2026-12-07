@@ -1,5 +1,60 @@
 # Modification Log
 
+## 2026-12-07
+
+### Summary
+- Added two new pages based on `/tipyourdj`: `/tipyoudjopt` (optional tip amount, Comment above Amount tipped) and `/requests` (same as `/tipyoudjopt` with a song-request heading). Restyled all three tip pages with the DJ Gogi logo and its hot-pink / neon-orange colours, mobile-first.
+
+### Files Changed
+- `src/app/app.routes.ts`
+- `src/app/pages/tipyourdj/tipyourdj.component.ts`
+- `src/app/pages/tipyourdj/tipyourdj.component.html`
+- `src/app/pages/tipyourdj/tipyourdj.component.scss`
+- `src/app/pages/tipyourdjopt/tipyourdjopt.component.ts` (new)
+- `src/app/pages/tipyourdjopt/tipyourdjopt.component.html` (new)
+- `src/app/pages/request/request.component.ts` (new)
+- `src/app/pages/request/request.component.html` (new)
+- `src/app/pages/request/request.component.scss` (new)
+- `public/assets/images/DJGogiLogoOrig.jpg` (added)
+
+### Routes
+- Added `/tipyoudjopt` → `TipYourDjOptComponent`; `/tipyourdjopt` redirects to it.
+- Added `/requests` → `RequestComponent`.
+
+### Tip pages
+- `TipYourDjComponent` gained an `amountOptional` flag (default `false`, so `/tipyourdj` still requires an amount > $0).
+  - When `true`, a blank or $0 amount is accepted and negative amounts are rejected.
+  - The success message leaves out the dollar amount when none was entered.
+- `TipYourDjOptComponent` and `RequestComponent` extend `TipYourDjComponent` with `amountOptional = true`, so they share all song-search, validation and Zelle/Venmo logic.
+- `/tipyoudjopt`: same as `/tipyourdj`, but **Comment** sits above **Amount tipped**, and Amount tipped is labelled *(optional)* and no longer required.
+- `/requests`: same layout as `/tipyoudjopt`; heading is **"Request a SONG!"** / **"from DJ GOGI"** on two lines (pink / orange).
+
+### UI — Logo & colours (all three tip pages)
+- DJ Gogi logo (`DJGogiLogoOrig`, from Bingo-DJGogi) added at the top of each page.
+  - The original 2.1 MB PNG was resized to a 640×640 JPG (~120 KB) for mobile.
+  - It replaces the small "DJ Gogi" eyebrow text.
+- Shared `tipyourdj.component.scss` re-themed to the logo palette:
+  - full-screen black background (covers the app shell's blue gradient on these pages only);
+  - near-black card with a pink glow border;
+  - pink headings and orange field labels;
+  - pink input borders with an orange focus ring, and an orange song-result highlight;
+  - orange success message.
+- Payment buttons recoloured: **Zelle** pink gradient, **Venmo** orange gradient (previously purple / blue).
+
+### UI — Mobile-first
+- Base styles target phones; a `min-width: 30rem` query restores the centred 26rem card on larger screens.
+- Phone layout:
+  - form starts at the top (doesn't jump when the keyboard opens);
+  - full-width card with tighter padding;
+  - safe-area insets for notched phones.
+- Inputs use 16px text to prevent iOS zoom on focus.
+- Larger touch targets: inputs and song results ~48px, pay buttons ~52px.
+- Song results can use up to 40% of the screen height.
+
+### Notes
+- The `angular.json` change (`cli.analytics: false`) is still uncommitted and was left out of commit `C261207:01TipYourDJ`.
+- The DJ request insert still shows success even if the API call fails (existing behaviour from `/tipyourdj`).
+
 ## 2026-08-10
 
 ### Summary
