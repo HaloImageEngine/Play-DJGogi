@@ -127,28 +127,28 @@ export class TipYourDjComponent {
       .pipe(
         catchError(err => {
           console.error('DJ request insert failed', err);
-          // For now, treat both payment methods as successful so requests are not blocked in the UI.
-          return of(this.buildFallbackSuccessResult());
+          return of<InsertDjRequestResult | null>(null);
         }),
         finalize(() => {
           this.submitting = false;
           this.submittingMethod = null;
         })
       )
-      .subscribe(() => {
+      .subscribe(result => {
+        if (!result || result.NewReq_ID === null || result.NewReq_ID <= 0) {
+          this.success = '';
+          this.error =
+            `Sorry, ${name} — your song request did not reach the DJ. ` +
+            `Please tap ${paymentLabel} again, or tell the DJ in person.`;
+          return;
+        }
+
         const songLabel = this.selectedSongId !== null ? this.selectedSongLabel() : songQuery;
         const emailNote = email ? ` We will reach you at ${email}.` : '';
         this.error = '';
         const amountLabel = this.amountTipped ? `$${this.amountTipped.toFixed(2)} ` : '';
         this.success = `Thanks, ${name}! Your ${amountLabel}${paymentLabel} tip for "${songLabel}" was submitted.${emailNote}`;
       });
-  }
-
-  private buildFallbackSuccessResult(): InsertDjRequestResult {
-    return {
-      NewReq_ID: null,
-      Message: 'DJ request submitted.'
-    };
   }
 
   private openVenmoPayment(): void {

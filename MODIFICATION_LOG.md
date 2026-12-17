@@ -1,5 +1,22 @@
 # Modification Log
 
+## 2026-12-17
+
+### Summary
+- The tip / song-request pages no longer show a false "submitted" message when the request fails to save.
+
+### Files Changed
+- `src/app/pages/tipyourdj/tipyourdj.component.ts`
+
+### Tip pages (`/tipyourdj`, `/tipyoudjopt`, `/requests`)
+- If `Insert_DJRequest` fails, or returns no `NewReq_ID`, the page now shows an error telling the guest the request did not reach the DJ and to tap Zelle / Venmo again or tell the DJ in person. The success message appears only after a real save.
+- Removed `buildFallbackSuccessResult()`.
+- The Zelle / Venmo tab still opens before the save, as before.
+
+### Notes
+- Paired API change in `00EmpireOneRestAPIGetGogi`: `Song_Artist` is now optional on `Insert_DJRequest` (saved as `''`), so a typed-in song with no " - Artist" is accepted instead of rejected. The page sends `Song_Artist: ''` in that case.
+- Until that API change is deployed, a typed-in song with no artist will now show the error instead of a false success.
+
 ## 2026-12-07
 
 ### Summary
@@ -53,7 +70,7 @@
 
 ### Notes
 - The `angular.json` change (`cli.analytics: false`) is still uncommitted and was left out of commit `C261207:01TipYourDJ`.
-- The DJ request insert still shows success even if the API call fails (existing behaviour from `/tipyourdj`).
+- The DJ request insert still shows success even if the API call fails (existing behaviour from `/tipyourdj`). *Fixed 2026-12-17.*
 
 ## 2026-08-10
 
