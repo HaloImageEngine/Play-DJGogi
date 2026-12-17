@@ -13,6 +13,13 @@
 - Removed `buildFallbackSuccessResult()`.
 - The Zelle / Venmo tab still opens before the save, as before.
 
+### Deployment package
+- New `scripts/prepare-deploy.ps1` and npm scripts `build:prod` / `deploy:prepare` (same flow as Bingo-DJGogi).
+  It copies `dist/DJGogiBingoPlayer/browser` plus `deploy/web.config` into `deploy/play-djgogi/`, which is the folder to upload.
+- `/deploy/play-djgogi/` added to `.gitignore`.
+- Version → `26.12.17.01.T` / `26.12.17.01.P` (was `26.08.10.03`).
+- Package built 2026-12-17: 37 files, 1.1 MB.
+
 ### Notes
 - Paired API change in `00EmpireOneRestAPIGetGogi`: `Song_Artist` is now optional on `Insert_DJRequest` (saved as `''`), so a typed-in song with no " - Artist" is accepted instead of rejected. The page sends `Song_Artist: ''` in that case.
 - Until that API change is deployed, a typed-in song with no artist will now show the error instead of a false success.
